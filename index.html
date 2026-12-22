@@ -160,7 +160,7 @@ footer .marca{width:min(100%,calc(1360px - 2*var(--pad)));margin:auto;display:fl
 #productos h2 em{font-style:normal;color:var(--rojo)}
 
 /* v5: rojo más profundo y cierre negro */
-main section:not(#inicio),dialog{--rojo:var(--carne)}
+main section:not(#inicio){--rojo:var(--carne)}
 #asado::before{background:var(--carne)}
 #sucursales::before,footer{background:var(--negro)}
 #sucursales .locales article{border-top:3px solid #e6071b}
@@ -181,14 +181,6 @@ footer::before{background:#3a3331}
 .tres figure{margin:0 0 16px;overflow:hidden}.tres figure img{margin:0}
 @media(max-width:820px){#asado .lado{grid-template-columns:minmax(0,1fr)}footer .logo{margin-right:calc(100% - 180px)}}
 
-dialog{margin:auto;border:0;background:var(--papel);color:var(--tinta);padding:32px;width:min(400px,calc(100vw - 32px))}
-dialog::backdrop{background:rgba(8,6,6,.8)}
-dialog h2{font-size:28px;line-height:1.1;margin-bottom:18px}
-dialog label{display:block;font-weight:600;margin-top:14px}
-dialog input{width:100%;min-height:48px;margin-top:4px;padding:0 12px;font:inherit;border:1px solid #8d827a;background:#fff;color:inherit}
-dialog .btn{width:100%;margin-top:22px}
-dialog output{display:block;margin-top:12px;min-height:1.5em}
-dialog .cerrar{min-height:44px;width:100%;margin-top:4px;text-decoration:underline;text-underline-offset:4px}
 
 @media(max-width:820px){
   header nav{display:none}
@@ -212,7 +204,7 @@ dialog .cerrar{min-height:44px;width:100%;margin-top:4px;text-decoration:underli
 <header>
   <a href="#inicio" aria-label="DISTROVIP, ir al inicio"><svg class="logo" role="img" aria-label="DISTROVIP"><use href="#lg"/></svg></a>
   <nav aria-label="Secciones"><a href="#productos">Productos</a><a href="#precios">Precios</a><a href="#asado">Tu asado</a><a href="#nosotros">Nosotros</a><a href="#sucursales">Sucursales</a></nav>
-  <button class="personal" data-personal>Ingreso del personal</button>
+  <a class="personal" href="panel/index.html">Ingreso del personal</a>
 </header>
 
 <main>
@@ -327,18 +319,10 @@ dialog .cerrar{min-height:44px;width:100%;margin-top:4px;text-decoration:underli
   <svg class="logo" role="img" aria-label="DISTROVIP"><use href="#lg"/></svg>
   <a target="_blank" rel="noopener" href="https://www.instagram.com/distrovipmza/">Instagram</a>
   <a target="_blank" rel="noopener" href="https://www.facebook.com/distrovip">Facebook</a>
-  <button class="personal" data-personal>Ingreso del personal</button>
+  <a class="personal" href="panel/index.html">Ingreso del personal</a>
 </div></footer>
 
-<dialog id="ingreso" aria-labelledby="tIng">
-  <form id="fIng">
-    <h2 id="tIng">Ingreso del personal</h2>
-    <label>Usuario<input name="u" autocomplete="off"></label>
-    <label>Contraseña<input name="c" type="password" autocomplete="off"></label>
-    <button class="btn">Ingresar</button><output id="oIng"></output>
-    <button type="button" class="cerrar" id="cIng">Volver a la página</button>
-  </form>
-</dialog>
+
 
 <script>
 (() => {
@@ -518,11 +502,7 @@ if(!quieto&&'IntersectionObserver' in window){
   addEventListener('scroll',()=>{if(innerHeight+scrollY>=document.documentElement.scrollHeight-60)todo.forEach(e=>e.classList.add('ya'))},{passive:true});
 }
 
-/* ---------- Ingreso (sin conexión todavía) ---------- */
-const dl=$('#ingreso');
-document.querySelectorAll('[data-personal]').forEach(b=>b.onclick=()=>{$('#oIng').textContent='';dl.showModal()});
-$('#cIng').onclick=()=>dl.close();
-$('#fIng').onsubmit=e=>{e.preventDefault();e.target.c.value='';$('#oIng').textContent='El panel todavía no está conectado.'};
+
 })();
 </script>
 </body>

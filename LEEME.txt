@@ -1,0 +1,15 @@
+DISTROVIP - página y panel de gestión (maqueta)
+
+1. Descomprimí la carpeta completa antes de abrir nada.
+2. Doble clic en index.html (Chrome o Edge).
+3. En la página, "Ingreso del personal", arriba o al pie.
+
+Cuentas de muestra
+  admin      / distrovip   ve todo, las tres sucursales
+  mostrador  / distrovip   solo los pedidos de Las Heras, sin precios
+PIN para corregir días anteriores: 1234
+
+Ventas, clientes, precios y stock del panel son inventados.
+Lo que se carga queda guardado solo en ese navegador. Para volver al
+principio: Configuración > Volver a los datos de muestra.
+El ingreso de esta maqueta no protege nada: no cargar datos reales.
