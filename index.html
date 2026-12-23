@@ -221,6 +221,11 @@ main section#asado{overflow:visible}
 #asado .fuego canvas{position:absolute;z-index:1;inset:0;width:100%;height:100%}
 .cuenta .paso,.cuenta .total{text-shadow:0 1px 12px rgba(40,2,6,.6)}
 @media(max-width:820px){#asado .fuego::before{-webkit-mask:linear-gradient(transparent 20%,#000 75%);mask:linear-gradient(transparent 20%,#000 75%)}#asado .fuego::after{background:linear-gradient(#7d1019 25%,rgba(94,10,18,.6))}}
+.mundo h1{left:56vw;width:auto;top:44%;font-weight:300;font-stretch:100%;letter-spacing:-.02em}
+.mundo h1 svg{width:clamp(230px,23.5vw,370px);aspect-ratio:1226/223}
+.mundo h1 span{display:block;margin-top:clamp(20px,2.4vw,36px);font-size:clamp(34px,4.3vw,70px);line-height:1.06;color:#f6f2ec}
+.bajada{font-size:clamp(15px,1.1vw,17px)}.bajada b{font-weight:500}
+@media(max-width:820px){.mundo h1{left:20px;top:16px;transform:none}.mundo h1 svg{width:222px}.mundo h1 span{margin-top:16px;font-size:32px}.mundo h1 br{display:none}}
 </style>
 <noscript><style>.carga{display:none}</style></noscript>
 </head>
@@ -243,7 +248,7 @@ main section#asado{overflow:visible}
   <div class="escena">
     <div class="piso" id="piso"></div><div class="luz" id="luz"></div>
     <div class="mundo" id="mundo">
-      <h1><svg style="aspect-ratio:1226/295" role="img" aria-label="DISTROVIP, el mercado de la carne"><use href="#lt"/></svg></h1>
+      <h1><svg role="img" aria-label="DISTROVIP"><use href="#lg"/></svg><span>El mercado <br>de la carne</span></h1>
       <div class="bajada">
         <p><b>Carnicería y fiambrería, por mayor y menor</b><span>Empresa familiar de Mendoza, desde 2023</span></p>
         <p><span>Godoy Cruz, Las Heras y Maipú</span></p>
@@ -497,7 +502,7 @@ function medir(){
   const e=$('.escena');W=e.clientWidth;H=e.clientHeight;movil=W<=820;
   if(movil){cw=Math.min(W*1.0,H*.62);suelo=quieto?H*.45:H*(H<740?.43:.455);xFin=(W-cw)/2+W*.01}
   else{cw=Math.min(W*.6,H*1.12);suelo=H*.84;xFin=Math.max(W*.03,(W*.66-cw)/2)}
-  esc=cw/1000;xIni=W*.035-cw*.85;rec=W*1.08;
+  esc=cw/1000;xIni=W*(movil?.72:.41)-cw*.93;rec=W*1.08;
   svg.style.width=cw+'px';svg.style.height=cw*.64+'px';{const d=Math.min(2,devicePixelRatio||1);lienzo.style.width=LW*esc+'px';lienzo.style.height=LH*esc+'px';lienzo.width=Math.round(LW*esc*d);lienzo.height=Math.round(LH*esc*d)}piso.style.top=suelo+'px';
   if(movil)Object.assign(panel.style,{left:'20px',right:'20px',width:'auto',top:suelo+(H<740?14:20)+'px',bottom:'auto',transform:'none'});
   else Object.assign(panel.style,{left:W*.69+'px',width:Math.min(W*.28,430)+'px',right:'auto',top:quieto?'70%':'52%',transform:'translateY(-50%)'});
