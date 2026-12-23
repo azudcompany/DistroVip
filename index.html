@@ -203,16 +203,15 @@ footer::before{background:#3a3331}
 
 html{background:#0d0b0b}.detalle{background:none}
 .carga{position:fixed;inset:0;z-index:100;overflow:hidden;color:#fff}
-.carga i{position:absolute;inset:0;background:#0d0b0b;clip-path:inset(0 0 50% 0);will-change:transform}
-.carga i+i{clip-path:inset(50% 0 0 0)}
-.carga svg{position:absolute;left:50%;top:50%;width:min(74vw,640px);aspect-ratio:1226/223;translate:-50% -50%}
-.carga .base{opacity:.16}.carga .lleno{clip-path:inset(0 calc(100% - var(--c,0%)) 0 0)}
+.carga i svg{position:absolute;left:50%;top:50%;translate:-50% -50%;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.carga i path{stroke-dasharray:1 1.1;stroke-dashoffset:var(--c,1);opacity:var(--o,0)}
 .carga canvas{position:absolute;inset:0;width:100%;height:100%}
-.filo{position:absolute;left:0;top:50%;width:100%;height:4px;margin-top:-2px;background:linear-gradient(90deg,#fff,#ff3a2a 40%,#e6071b);box-shadow:0 0 26px 5px rgba(255,50,25,.6);transform:scaleX(0);transform-origin:left}
-.corta .filo{animation:filo .34s cubic-bezier(.8,0,.2,1) forwards,filoFin .3s .36s ease-in forwards}
-.corta i{animation:arriba .95s .36s cubic-bezier(.75,0,.2,1) forwards}.corta i+i{animation-name:abajo}
-@keyframes filo{to{transform:none}}@keyframes filoFin{from{transform:none}to{transform:scaleY(3);opacity:0}}
-@keyframes arriba{to{transform:translateY(-62%) rotate(-4deg)}}@keyframes abajo{to{transform:translateY(62%) rotate(4deg)}}
+.carga i{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,#f8f2e8,#e9dfcf);clip-path:inset(0 0 50% 0);will-change:transform}
+.carga i+i{clip-path:inset(50% 0 0 0)}
+.carga i svg{width:clamp(270px,36vw,520px);stroke-width:5}
+.hacha{position:absolute;left:50%;top:50%;width:clamp(430px,56vw,820px);aspect-ratio:776/222;margin-left:calc(clamp(430px,56vw,820px)*-.303);translate:0 -96%;transform:translateY(-120vh);transform-origin:92% 20%;will-change:transform}
+.hacha svg{display:block;width:100%}
+.carga .filo{position:absolute;left:0;top:50%;width:100%;height:4px;margin-top:-2px;background:#141212;transform:scaleX(0)}
 html.cargando{overflow:hidden;scrollbar-gutter:stable}
 /* brasas en Tu asado */
 main section#asado{overflow:visible}
@@ -226,7 +225,7 @@ main section#asado{overflow:visible}
 <noscript><style>.carga{display:none}</style></noscript>
 </head>
 <body>
-<div class="carga" id="carga" aria-hidden="true"><i><svg class="base" aria-hidden="true"><use href="#lg"/></svg><svg class="lleno" aria-hidden="true"><use href="#lg"/></svg></i><i><svg class="base" aria-hidden="true"><use href="#lg"/></svg><svg class="lleno" aria-hidden="true"><use href="#lg"/></svg></i><span class="filo"></span><canvas></canvas></div>
+<div class="carga" id="carga" aria-hidden="true"><i><svg viewBox="26 0 510 380"><path pathLength="1" stroke="#7d1019" d="M70 210C40 130 90 50 190 38C270 28 330 52 392 44C460 36 500 90 492 160C486 220 440 240 420 285C398 335 330 356 262 340C200 326 175 290 140 282C100 272 82 246 70 210Z"/><path pathLength="1" stroke="#7d1019" d="M91 205C66 138 108 69 194 58C268 49 330 73 392 64C446 57 479 98 472 156C466 208 424 228 402 275C384 316 328 335 266 320C210 307 184 271 146 262C112 254 100 236 91 205Z"/><path pathLength="1" stroke="#7d1019" d="M206 57C222 84 244 84 250 106C260 150 248 200 260 246C264 264 286 262 285 246C279 200 283 150 290 108C294 86 318 86 334 68"/><path pathLength="1" stroke="#7d1019" d="M122 150C142 139 152 161 176 148"/><path pathLength="1" stroke="#7d1019" d="M132 204C152 194 170 214 200 200"/><path pathLength="1" stroke="#7d1019" d="M334 128C354 117 374 139 402 126"/><path pathLength="1" stroke="#7d1019" d="M328 190C350 179 368 201 398 187"/><path pathLength="1" stroke="#7d1019" d="M318 250C336 240 350 260 370 247"/></svg></i><i><svg viewBox="26 0 510 380"><path pathLength="1" stroke="#7d1019" d="M70 210C40 130 90 50 190 38C270 28 330 52 392 44C460 36 500 90 492 160C486 220 440 240 420 285C398 335 330 356 262 340C200 326 175 290 140 282C100 272 82 246 70 210Z"/><path pathLength="1" stroke="#7d1019" d="M91 205C66 138 108 69 194 58C268 49 330 73 392 64C446 57 479 98 472 156C466 208 424 228 402 275C384 316 328 335 266 320C210 307 184 271 146 262C112 254 100 236 91 205Z"/><path pathLength="1" stroke="#7d1019" d="M206 57C222 84 244 84 250 106C260 150 248 200 260 246C264 264 286 262 285 246C279 200 283 150 290 108C294 86 318 86 334 68"/><path pathLength="1" stroke="#7d1019" d="M122 150C142 139 152 161 176 148"/><path pathLength="1" stroke="#7d1019" d="M132 204C152 194 170 214 200 200"/><path pathLength="1" stroke="#7d1019" d="M334 128C354 117 374 139 402 126"/><path pathLength="1" stroke="#7d1019" d="M328 190C350 179 368 201 398 187"/><path pathLength="1" stroke="#7d1019" d="M318 250C336 240 350 260 370 247"/></svg></i><span class="filo"></span><div class="hacha"><svg viewBox="-6 -6 776 222"><g fill="#f4ecdf" stroke="#141212" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"><path d="M456 20L728 13C768 14 766 92 729 94L450 91Z"/><path fill-rule="evenodd" d="M8 204L7 44Q9 4 46 3C150 15 300 22 456 20L448 98C447 130 454 165 458 193C300 209 150 210 8 204ZM28 45A17 17 0 1 0 62 45A17 17 0 1 0 28 45Z"/><circle cx="500" cy="51" r="9"/><circle cx="604" cy="51" r="9"/><circle cx="706" cy="50" r="9"/><path fill="none" stroke="#7d1019" d="M12 164C150 172 300 168 450 152"/></g></svg></div><canvas></canvas></div>
 <script>/* La carga no se muestra al volver atrás ni si la persona pidió menos movimiento */
 (()=>{const n=performance.getEntriesByType('navigation')[0];if(matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash||n&&n.type==='back_forward')document.getElementById('carga').remove();else document.documentElement.classList.add('cargando')})()</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -534,11 +533,11 @@ document.fonts.ready.then(medir);requestAnimationFrame(tick);
 function chispas(cv,nace){
   const c=cv.getContext('2d'),P=[];let an,al,ult=0,viva=false;
   const mide=()=>{const d=Math.min(1.5,devicePixelRatio||1),r=cv.getBoundingClientRect();an=r.width;al=r.height;cv.width=an*d;cv.height=al*d;c.setTransform(d,0,0,d,0,0)};
-  const paso=t=>{if(!viva)return;requestAnimationFrame(paso);const k=Math.min(3,(t-ult)/16.7||1);ult=t;c.clearRect(0,0,an,al);c.globalCompositeOperation='lighter';c.lineCap='round';
+  const paso=t=>{if(!viva)return;requestAnimationFrame(paso);const k=Math.min(3,(t-ult)/16.7||1);ult=t;c.clearRect(0,0,an,al);c.lineCap='round';
     nace&&nace(P,an,al,k);
     for(let i=P.length;i--;){const p=P[i];p.v-=k/p.d;if(p.v<=0){P.splice(i,1);continue}
       p.vx+=Math.sin(t*.002+p.f)*.03*k;p.vy+=p.g*k;p.x+=p.vx*k;p.y+=p.vy*k;
-      c.strokeStyle=`rgba(255,${70+150*p.v|0},${40+70*p.v*p.v|0},${Math.min(1,p.v*1.6)})`;c.lineWidth=p.r;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);c.stroke()}};
+      c.globalCompositeOperation=p.c?'source-over':'lighter';c.strokeStyle=p.c?`rgba(${p.c},${Math.min(1,p.v*2)})`:`rgba(255,${70+150*p.v|0},${40+70*p.v*p.v|0},${Math.min(1,p.v*1.6)})`;c.lineWidth=p.r;c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x-p.vx*2.2,p.y-p.vy*2.2);c.stroke()}};
   return{P,mide,prende(){if(viva)return;viva=true;mide();ult=performance.now();requestAnimationFrame(paso)},apaga(){viva=false}};
 }
 const az=(a,b)=>a+Math.random()*(b-a);
@@ -546,15 +545,26 @@ if(!quieto&&'IntersectionObserver' in window){const cv=$('#asado .fuego canvas')
   addEventListener('resize',ch.mide);new IntersectionObserver(l=>l[0].isIntersecting?ch.prende():ch.apaga()).observe(cv)}
 /* ---------- Pantalla de carga ---------- */
 const carga=$('#carga');let abierto=!carga;
-if(carga){const t1=performance.now();let listo=0,v=0;const partes=[document.fonts.ready,fotoLista,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))];
-  partes.forEach(q=>q.then(()=>listo++));
-  const corta=()=>{carga.classList.add('corta');const ch=chispas(carga.querySelector('canvas'));ch.prende();
-    const cae=(a,b,n)=>{for(let i=0;i<n;i++)ch.P.push({x:innerWidth*az(a,b),y:innerHeight/2+az(-3,3),vx:az(-1,6),vy:az(-6,4),g:.13,r:az(1,2.8),v:1,d:az(28,64),f:0})};
-    for(let i=0;i<8;i++)setTimeout(()=>cae(i/8,(i+1)/8,20),60+i*32);
-    setTimeout(()=>{abierto=true;document.documentElement.classList.remove('cargando')},430);
-    setTimeout(()=>{ch.apaga();carga.remove()},1650)};
-  const avanza=()=>{const t=performance.now()-t1,meta=Math.min(t/950,t>6000?1:.25+listo*.25);v+=(meta-v)*.16;if(v>.985&&(listo>=3||t>6000)){carga.style.setProperty('--c','100%');setTimeout(corta,180);return}
-    carga.style.setProperty('--c',(v*100).toFixed(1)+'%');requestAnimationFrame(avanza)};avanza()}
+if(carga){
+  const q=x=>carga.querySelector(x),H=innerHeight,W0=innerWidth,abre=()=>{if(!abierto){abierto=true;document.documentElement.classList.remove('cargando')}};
+  const dibuja=carga,[arr,aba]=carga.querySelectorAll('i'),hacha=q('.hacha'),filo=q('.filo'),ch=chispas(q('canvas')),G=210;let golpe=false;
+  const cierra=()=>{ch.apaga();carga.remove()};
+  const parte=t=>{const h=hacha.offsetHeight;
+    if(t<G){const u=Math.pow(Math.max(0,t)/G,2);hacha.style.transform=`translateY(${f(-(H*.5+30)*(1-u))}px) rotate(${f(-13*(1-u))}deg)`;return}
+    const e=t-G,s=Math.exp(-e/50)*8,a=ss(140,680,e),m=a*a*(3-2*a);
+    hacha.style.transform=`translateY(${f(-ss(150,480,e)*(H*.5+h*1.3))}px) rotate(${f(-ss(150,480,e)*10)}deg)`;
+    if(!golpe){golpe=true;ch.prende();for(const l of[-1,1])for(let i=0;i<26;i++)ch.P.push({x:W0/2+l*az(20,hacha.offsetWidth*.32),y:H/2,vx:l*az(.5,7),vy:az(-7,-1),g:.3,r:az(2,5),v:1,d:az(26,50),f:0,c:Math.random()<.6?'125,16,25':'20,18,18'})}
+    filo.style.transform=`scaleX(${f(Math.min(1,.35+e/110))})`;filo.style.opacity=e<150?1:0;
+    const sac=`translate(0,${f(Math.cos(e/9)*s)}px)`,g=Math.min(1,e/40)*2;
+    arr.style.transform=`${sac} translateY(${f(-g-m*H*.64)}px) rotate(${f(-4*m)}deg)`;aba.style.transform=`${sac} translateY(${f(g+m*H*.64)}px) rotate(${f(4*m)}deg)`;
+    if(e>240)abre();return e>900};
+  const t1=performance.now();let listo=0,v=0,fin=0;
+  [document.fonts.ready,fotoLista,new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r))].forEach(p=>p.then(()=>listo++));
+  const paso=()=>{const n=performance.now(),t=n-t1;
+    if(!fin){const meta=Math.min(t/480,t>6000?1:.4+listo*.2);v=Math.max(v,Math.min(meta,v+.09));dibuja.style.setProperty('--c',(1-v).toFixed(3));dibuja.style.setProperty('--o',v>.02?1:0);if(v>=1&&(listo>=3||t>6000))fin=n}
+    else if(parte(n-fin)){cierra();return}
+    requestAnimationFrame(paso)};
+  requestAnimationFrame(paso)}
 /* ---------- Calculadora de asado: gramos y unidades por persona, editables ---------- */
 const POR={grande:{kg:.5,chorizo:1,morcilla:.5},chico:{kg:.25,chorizo:.5,morcilla:0}}, gente={g:8,c:2};
 function asado(){
